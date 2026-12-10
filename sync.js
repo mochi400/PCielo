@@ -70,7 +70,7 @@ function start(){
       await navigator.serviceWorker.register('/sw.js');
       const token=await getToken(getMessaging(app),{vapidKey:VAPID,serviceWorkerRegistration:await navigator.serviceWorker.ready});
       await save({['token_'+me]:token});$('status').textContent='Notifications are on';
-    }catch(e){$('status').textContent='Couldn’t turn them on. On iPhone, add to home screen first'}
+       }catch(e){$('status').textContent='Notifications failed: '+(e===0?'blocked in browser settings':e.message)}
   });
   if(me=='a')btn('Copy their link',()=>{const u=location.origin+'/#r='+room+'&s=b';navigator.clipboard.writeText(u).then(()=>$('status').textContent='Copied! Send it to your person')});
 }
